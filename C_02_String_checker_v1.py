@@ -17,7 +17,7 @@ def string_checker(user_response, valid_ans):
             elif user_response == item[0]:
                 return item
 
-            return "invalid"
+        return "invalid"
 
 
 # Automated testing is below in the form (test_case, expected_value)
