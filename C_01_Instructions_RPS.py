@@ -1,15 +1,9 @@
-def instructions():
-    """Prints instructions"""
+# Check that users have entered a valid
+# option based on a list
+def string_checker(question, valid_ans=("yes," "no")):
 
-    print(""")
-    *** Instructions ****
+    error = f"Please enter a valid option from the following list: {valid_ans}"
 
-    RPS Instructions go here...!
-    
-        """)
-
-
-def string_checker(question, valid_ans):
     while True:
 
         user_response = input(question)
@@ -31,9 +25,11 @@ def string_checker(question, valid_ans):
 yes_no = ("yes", "no")
 
 # ask the user if they want instructions (check they say yes / no)
-want_instructions = string_checker("Do you want to see the "
-                                   "instructions? ", yes_no)
+want_instructions = string_checker("Do you want to read the instruictions? ")
 
-# Display the instructions if the user wants to see them...
-if want_instructions == "yes" :
-    instructions()
+
+# checks users enter yes (y) or no (n)
+if want_instructions == "yes":
+    instruction()
+
+print("program continues")
