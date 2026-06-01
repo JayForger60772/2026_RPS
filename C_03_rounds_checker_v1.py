@@ -1,22 +1,27 @@
-def int_check():
+def int_check(to_check):
 
 
     while True:
         error = "Please enter an integer that is 13 or more."
 
+        # check for infinite mode
+        if to_check == "":
+            return "infinite"
+
         try:
-            response = int(input("Enter an integer: "))
+            response = int(to_check)
 
         # checks that the number is more than / equal to 13
 
-            if response < 13:
-                print(error)
+            if response < 1:
+            # print(error)
+                 return "invalid"
             else:
                 return response
 
         except ValueError:
-
-            print(error)
+           # print(error)
+            return "invalid"
 
 # Automated testing is below in the form (test_case, expected_value)
 to_test = [
@@ -25,7 +30,7 @@ to_test = [
     ("0", "invalid"),
     (1, 1),
     (2, 2),
-    ('<enter>', 'infinite'),
+    ('', 'infinite'),
 ]
 
 # run tests!
@@ -35,7 +40,7 @@ for item in to_test:
     expected = item[1]
 
     # get actual value (ie: test ticket function)
-    actual = string_checker(case, ["yes", "no"])
+    actual = int_check(case)
 
     # compare actual and expected and output pass / fail
     if actual == expected:
