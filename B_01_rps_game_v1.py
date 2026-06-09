@@ -47,7 +47,11 @@ if num_rounds == "infinite":
 
 # Game loop starts here
 while rounds_played < num_rounds:
-    input("Choose: ")
+    user_choice = input("Choose: ")
+
+    if user_choice == "xxx":
+        break
+
     rounds_played += 1
     print("rounds played: ", rounds_played)
 
